@@ -413,8 +413,8 @@
   },
   {
     "path": "PUBLICATION.md",
-    "bytes": 2139,
-    "sha256": "b72cb608fee7b6bb49ecfe22896e645c2961f686d89ca8f6289d24e76d915277"
+    "bytes": 3297,
+    "sha256": "28c0d575789ff3744005bb41d0be27f2e59abc3429d8392e5a96daafc9f87ece"
   },
   {
     "path": "pytest.ini",
@@ -670,8 +670,8 @@
   },
   {
     "path": "SETUP_AUDIT.md",
-    "bytes": 6777,
-    "sha256": "4d91b3eb7bb30be5a985fbe7c7a185443ad6cde58fac8a8860251179fd5a2a31"
+    "bytes": 7046,
+    "sha256": "44acef5f90800ddb6106039be74bafe7e2e85045e45dad8ecfc8bbd10f7ba779"
   },
   {
     "path": "SETUP_WINDOWS.md",

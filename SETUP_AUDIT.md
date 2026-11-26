@@ -75,10 +75,13 @@ and separate CC BY 4.0 terms are in `DATA_LICENSE.md`; UCI official source was
 consulted. GitHub connector authenticates as RabariDev; target lookup returned
 404. That does not itself create a repository. Publication must check creation
 capability and authentication without exposing credentials, and never force-push.
-The project-local Git repository imports upstream commit
-`f42e3b5d62cd570f2a693f1dbca53810d04a5d8c` as its parent; the adaptation is
-committed on top, preserving verifiable original history. The unrelated
-parent `C:/Users/Dev` repository is untouched.
+The initial publication imported upstream commit
+`f42e3b5d62cd570f2a693f1dbca53810d04a5d8c` as its parent. That history is now
+retained on the non-default `main` backup branch and in a local Git bundle.
+The default `codex/standalone-history` branch starts with an identical project
+snapshot authored by RabariDev and no inherited parents; see `PUBLICATION.md`.
+The unrelated parent `C:/Users/Dev` repository is untouched. Software source
+acknowledgements and required copyright notices remain in `NOTICE.md` / `LICENSE`.
 
 ## Evidence policy
 
