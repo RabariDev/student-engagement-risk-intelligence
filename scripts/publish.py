@@ -1,7 +1,7 @@
 """Create an empty target only when absent, then push without force.
 
 Uses Git Credential Manager through Git's standard credential protocol.
-Never prints or persists credentials. Run --check first; --publish requires
+Never prints or persists credentials. Run without flags first; --publish requires
 all validation and a clean committed tree to have been completed by the caller.
 """
 import argparse

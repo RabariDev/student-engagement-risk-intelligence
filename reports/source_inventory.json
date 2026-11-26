@@ -607,8 +607,8 @@
   },
   {
     "path": "scripts/audit_files.py",
-    "bytes": 2831,
-    "sha256": "c3a89dd5df51acc381c8105326d2a24242d963a7f45134f191a4845e903f1c09",
+    "bytes": 3088,
+    "sha256": "e4fa8f361a75809ebb7b9c2d2d768b685944183be6baa2825b534f1f58ba1a74",
     "functions": [
       "main"
     ]
@@ -635,8 +635,8 @@
   },
   {
     "path": "scripts/publish.py",
-    "bytes": 3770,
-    "sha256": "0ee091794c124b5209db69ab336325488c332632668640075eef7cbaaf187794",
+    "bytes": 3776,
+    "sha256": "c4d57372d4938579da6ba248fb7bf0fa15df34d310e600f1f43d1e12aa110b68",
     "functions": [
       "main"
     ]

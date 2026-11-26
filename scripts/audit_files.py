@@ -36,8 +36,12 @@ def main():
         inventory.append(item)
     (ROOT / "reports/source_inventory.json").write_text(json.dumps(inventory, indent=2), encoding="utf-8")
     staged = subprocess.check_output(["git", "diff", "--cached", "--name-only", "-z"], cwd=ROOT).decode().split("\0")
+    tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")
+    scan_names = sorted(set(filter(None, staged + tracked)))
     findings = []
-    for name in filter(None, staged):
+    for name in scan_names:
+        if not (ROOT / name).exists():
+            continue
         content = (ROOT / name).read_bytes()
         if b"\0" in content:
             continue
@@ -47,7 +51,7 @@ def main():
                 findings.append({"file": name, "line": number})
         if set(Path(name).parts) & EXCLUDED or Path(name).name == ".env":
             findings.append({"file": name, "reason": "excluded generated/private path staged"})
-    report = {"scope": "staged text files + excluded path check; heuristic, not a guarantee", "staged_files": len(list(filter(None, staged))), "findings": findings}
+    report = {"scope": "all tracked and staged text files + excluded path check; heuristic, not a guarantee", "scanned_files": len(scan_names), "staged_files": len(list(filter(None, staged))), "findings": findings}
     (ROOT / "reports/secret_scan.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps({"inventory_files": len(inventory), **report}, indent=2))
     if findings:
