@@ -7,21 +7,17 @@ A locally executable ML engineering portfolio: real student outcome data,
 Delta Lake Bronze/Silver/Gold layers, MLflow tracking/registry, model evaluation,
 SHAP, subgroup audits, FastAPI and React.
 
-Adapted by **RabariDev** from **DEADSERPENT's
-[The Dropout Signal](https://github.com/DEADSERPENT/The-Dropout-Signal)**.
-The original MIT licence/copyright remain in `LICENSE`. Historical documentation
-is retained in `docs/UPSTREAM_README.md`, `DOCUMENT.md` and
-`docs/upstream_reports/`; those claims are not new execution evidence.
+Maintained by **RabariDev**.
 
-## Independent engineering work
+## Platform capabilities
 
-The original seven-stage pipeline and dashboard are preserved. RabariDev's
-contributions add an admission-time feature contract, calibrated model
-comparison, train/validation/test separation, calibration/subgroup metrics,
-versioned prediction/readiness endpoints, strict validation and API tests,
-dashboard prediction/explanation controls, Windows dependency repairs,
-Docker support and a reproducible smoke runner. See `IMPROVEMENTS.md` for
-ownership and `SETUP_AUDIT.md` for discovered problems.
+The platform combines a seven-stage Bronze/Silver/Gold pipeline with an
+admission-time prediction service. It includes calibrated model comparison,
+separate training/validation/test partitions, calibration and subgroup metrics,
+versioned prediction and health endpoints, strict input validation, automated
+API tests, dashboard explanations, Windows setup, Docker configuration and a
+reproducible smoke runner. See `IMPROVEMENTS.md` for implementation details
+and `SETUP_AUDIT.md` for environment findings.
 
 ## Dataset and prediction timing
 
@@ -33,8 +29,8 @@ software. The bundled CSV matches the official download's parsed records;
 only line endings differ. Attribution: `DATA_LICENSE.md`; hashes:
 `reports/data_provenance.json`. No synthetic evaluation data are substituted.
 
-The original benchmark uses both semesters, global Silver transformations and
-test-based champion selection. It is a retrospective demonstration. The new
+The retrospective benchmark uses both semesters, global Silver transformations and
+test-based champion selection. It is a retrospective demonstration. The
 admission model uses ten allowlisted enrollment inputs, train-only preprocessing,
 baseline/calibrated logistic regression and validation Brier score for selection
 before test evaluation. See `docs/FEATURE_AVAILABILITY.md`. Static UCI records
@@ -46,7 +42,7 @@ are not real-time engagement measurements.
 flowchart LR
   CSV[Real UCI CSV] --> Bronze[Bronze Delta]
   Bronze --> Silver[Silver Delta]
-  Silver --> Benchmark[Original LR / XGBoost]
+  Silver --> Benchmark[Retrospective LR / XGBoost]
   Benchmark --> Audit[SHAP + fairness]
   Audit --> Gold[Gold Delta]
   CSV --> Admission[Admission allowlist + 60/20/20 split]
@@ -55,18 +51,23 @@ flowchart LR
   Benchmark --> MLflow[Local MLflow]
   Evaluation --> MLflow
   Evaluation --> V1[Versioned inference API]
-  Gold --> API[Existing dashboard API]
+  Gold --> API[Dashboard API]
   V1 --> Dashboard[React dashboard]
   API --> Dashboard
 ```
 
-Details: `ARCHITECTURE.md`. Databricks notebooks remain an optional upstream
+Details: `ARCHITECTURE.md`. Databricks notebooks provide an optional cloud
 mirror; local execution requires no paid cloud service.
 
 ## Setup and training
 
 Verified host: Windows 11, Python 3.13.6, Node 24.22.3, npm 11.6.2,
-Git 2.52.0. Use the inner extracted folder containing `run_pipeline.py`.
+Git 2.52.0. Clone your repository and enter its root:
+
+```powershell
+git clone https://github.com/RabariDev/student-engagement-risk-intelligence.git
+cd student-engagement-risk-intelligence
+```
 
 ```powershell
 python -m venv .venv
@@ -129,7 +130,7 @@ artifacts return 503. The dashboard admission panel uses the same endpoint.
 Actual local results are in `VERIFICATION.md` and
 `reports/admission_evaluation.json`: precision, recall, F1, average precision
 (PR-AUC), ROC-AUC, confusion matrices, Brier/log loss, calibration bins/ECE and
-subgroup counts/TPR/FPR. Original benchmark results are reported separately
+subgroup counts/TPR/FPR. Retrospective benchmark results are reported separately
 because feature timing and selection methodology differ.
 
 Measured on 885 test records on 26 November 2026:
@@ -138,14 +139,14 @@ Measured on 885 test records on 26 November 2026:
 |---|---|---|---|---|---|---|
 | Admission LR (selected) | 0.7491 | 0.5967 | 0.6623 | 0.3592 | 0.4658 | 0.1800 |
 | Admission calibrated LR | 0.7491 | 0.5969 | 0.6739 | 0.3275 | 0.4408 | 0.1805 |
-| Original retrospective XGBoost | 0.9393 | 0.9110 | 0.7933 | 0.8380 | 0.8151 | Not evaluated |
+| Retrospective XGBoost | 0.9393 | 0.9110 | 0.7933 | 0.8380 | 0.8151 | Not evaluated |
 
 The admission baseline won validation Brier (0.185540 versus 0.185828).
 Its recall at threshold 0.5 is only 35.9%; this is an important limitation
 for outreach screening. The retrospective model has later information and
 test-based selection, so its larger score is not a fair admission-time comparison.
 
-Local checks: 17 tests passed; original seven-stage run completed; admission
+Local checks: 17 tests passed; seven-stage pipeline completed; admission
 training/explanations completed; resumed smoke passed; 19 real HTTP checks
 passed; desktop/mobile browser prediction and validation checks passed.
 Docker was unavailable. Exact methodology and observed errors: `VERIFICATION.md`.
@@ -183,3 +184,12 @@ capture timestamps must validate feature availability. SHAP associations do not
 establish causes; subgroup metrics do not certify fairness and proxies remain.
 Risk tiers are unvalidated heuristics. The localhost API has no production
 authentication/rate limits. Read `MODEL_CARD.md` before interpreting predictions.
+
+## Licence and credits
+
+Software licence: [MIT](LICENSE). Source-code acknowledgements and retained
+copyright notices are documented in [NOTICE.md](NOTICE.md). Dataset creators,
+CC BY 4.0 terms and transformations are documented in [DATA_LICENSE.md](DATA_LICENSE.md).
+Historical reference material under `docs/upstream_reports/`,
+`docs/UPSTREAM_README.md` and `DOCUMENT.md` is separate from the verified
+results in this README and `VERIFICATION.md`.

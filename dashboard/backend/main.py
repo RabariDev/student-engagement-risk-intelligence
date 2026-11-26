@@ -33,7 +33,7 @@ from src.silver import ENGINEERED_FEATURE_COLS, RAW_FEATURE_COLS
 
 FEATURE_COLS = RAW_FEATURE_COLS + ENGINEERED_FEATURE_COLS
 
-app = FastAPI(title="The Dropout Signal API")
+app = FastAPI(title="Student Engagement Risk Intelligence API", version="1.0.0")
 app.include_router(prediction_router)
 
 app.add_middleware(

@@ -34,7 +34,7 @@ export function AdmissionRisk() {
     finally { setBusy(false) }
   }
   return <section className="admission-panel" aria-labelledby="admission-title">
-    <p className="eyebrow">RabariDev engineering contribution · admission-time contract v1</p>
+    <p className="eyebrow">Student risk platform · admission-time prediction v1</p>
     <h2 id="admission-title">Student Engagement Risk Intelligence</h2>
     <p>Explore an admission-time estimate using ten allowlisted features. Semester outcomes, current financial
       status and outcome labels are excluded. The example below is the first public UCI record.</p>

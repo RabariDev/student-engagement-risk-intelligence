@@ -1,12 +1,11 @@
-# Independently implemented contributions — RabariDev
+# Platform implementation notes
 
-Upstream: [DEADSERPENT/The-Dropout-Signal](https://github.com/DEADSERPENT/The-Dropout-Signal),
-MIT copyright 2026 DEADSERPENT. Original Bronze/Silver/Gold, LR/XGBoost,
-MLflow registry, SHAP, fairness mitigation, Databricks notebooks and dashboard
-components remain upstream work. Original README and reports are retained
-under `docs/`; original MIT licence remains unchanged.
+Student Engagement Risk Intelligence provides two modelling workflows:
+admission-time prediction and a retrospective academic benchmark. This page
+describes their engineering decisions and verification. Source-code credits
+are recorded in `NOTICE.md`; dataset terms are in `DATA_LICENSE.md`.
 
-| Contribution | Implementation | Verification |
+| Capability | Implementation | Verification |
 |---|---|---|
 | Windows setup and dependency repair | pandas pin compatible with MLflow, isolated venv/npm, ML job limits, UTF-8 instructions | pip resolver/check, real local run |
 | Prediction-time leakage control | Ten-field admission allowlist; bypass global Silver imputation/financial normalization; one-hot categorical inputs | contract, split and train-statistics tests |
@@ -18,7 +17,7 @@ under `docs/`; original MIT licence remains unchanged.
 | Deployment and reproducibility | Dockerfiles, named-volume Compose workflow, smoke runner, test suite, source checksum verification | actual runnable checks in `VERIFICATION.md`; Docker marked unverified if absent |
 | Attribution and evidence | Audit, architecture, Windows setup, model card, provenance and honest original/new evidence distinction | official UCI archive compared with bundled CSV |
 
-The original benchmark's test-based champion selection is retained and
+The retrospective benchmark's test-based champion selection is retained and
 disclosed. Its historical performance is not claimed as admission-time
 performance. Calibration is compared empirically; the calibrated candidate
 is not assumed to win, and test scores are not used to choose it.

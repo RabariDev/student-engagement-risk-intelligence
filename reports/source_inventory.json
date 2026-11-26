@@ -21,8 +21,8 @@
   },
   {
     "path": "ARCHITECTURE.md",
-    "bytes": 3837,
-    "sha256": "743cde9079bfec0c1f1252f86fcd58fab4f9ca67f216caee18023c28eb057554"
+    "bytes": 3842,
+    "sha256": "c368aa70d3b39d2e0ffe5d37b1c450c4a3818bc77213677d9e8dcd2c769541a8"
   },
   {
     "path": "compose.yaml",
@@ -31,8 +31,8 @@
   },
   {
     "path": "dashboard/backend/main.py",
-    "bytes": 17355,
-    "sha256": "1d1751a4ae430beff86a9d8a454df4d20cd23c5cb59bb4f6e6776f1ebe7b5858",
+    "bytes": 17390,
+    "sha256": "727fd81e19d98bcd39953d366721d0a3f76920dba53d7fce413204213518c02b",
     "functions": [
       "_mtime",
       "_load_training_metadata",
@@ -62,8 +62,8 @@
   },
   {
     "path": "dashboard/backend/prediction.py",
-    "bytes": 3648,
-    "sha256": "e0fe4a8b7cc4a4672632156718a619d27799f5f79fdfc020f29baf5a4f480369",
+    "bytes": 3655,
+    "sha256": "af1b277a24a614e08e0ce7d84f7245981efe310e39bb05bf886dafedeca3df29",
     "functions": [
       "bundle",
       "readiness",
@@ -98,8 +98,8 @@
   },
   {
     "path": "dashboard/frontend/index.html",
-    "bytes": 390,
-    "sha256": "d16badef18cdaa6e8dc5dfa463f4cad36c1a063887a51582ecfef73c840afaca"
+    "bytes": 388,
+    "sha256": "00dc8c6a6e36482c5f42a6807f14711204af9f09729980d552aef91295d8898a"
   },
   {
     "path": "dashboard/frontend/nginx.conf",
@@ -123,8 +123,8 @@
   },
   {
     "path": "dashboard/frontend/README.md",
-    "bytes": 823,
-    "sha256": "1c8eb6e3586f2b98eee4baae886dacd7d17da175d602524526a4feb25eda6040"
+    "bytes": 818,
+    "sha256": "014b48cde4dfc3029723617e8c34b4ae3aee3514525ac99ec8693e33f31d9d20"
   },
   {
     "path": "dashboard/frontend/src/api/client.ts",
@@ -143,8 +143,8 @@
   },
   {
     "path": "dashboard/frontend/src/components/AdmissionRisk.tsx",
-    "bytes": 4221,
-    "sha256": "4186e2d945d8d8ef340af56102dc6d18a97a16979db2ffa8591c355e2f5e79f7"
+    "bytes": 4210,
+    "sha256": "4f2c5fcf229d38b5898fa2489b344fa580f949b0b875d5c49e176be249fb0e3f"
   },
   {
     "path": "dashboard/frontend/src/components/AtRiskStudents.tsx",
@@ -168,8 +168,8 @@
   },
   {
     "path": "dashboard/frontend/src/components/Hero.tsx",
-    "bytes": 3703,
-    "sha256": "fba346467d93a13a9cb6279ade9dff741fed147cc603792ebdff503baa632177"
+    "bytes": 3683,
+    "sha256": "0fe7ed509a7cc0423899c2bbf3f15640eb004c58eac81a7c0fd4bdb76ed83bc8"
   },
   {
     "path": "dashboard/frontend/src/components/ModelPerformance.tsx",
@@ -193,8 +193,8 @@
   },
   {
     "path": "dashboard/frontend/src/components/StateScreen.tsx",
-    "bytes": 958,
-    "sha256": "904732d40e16154b1cbcb57df761f43d60202d8e522f3ba48867f5f22fa37f50"
+    "bytes": 965,
+    "sha256": "fa3611e81fa693c0ff11d44eef0910cd2f3741cae5647d2ac1d1c84d2b4475b6"
   },
   {
     "path": "dashboard/frontend/src/components/TopBar.tsx",
@@ -308,18 +308,18 @@
   },
   {
     "path": "docs/screenshots/admission-prediction.png",
-    "bytes": 79818,
-    "sha256": "cd82a018d2a657e77c3bcacb8cad35099206fa5e56ebcda118587e7d164942f5"
+    "bytes": 79412,
+    "sha256": "ba71be8d1d2a59c6774ac326574f5611d006366f29bb214b7841c76b0d44ad1d"
   },
   {
     "path": "docs/screenshots/dashboard-desktop.png",
-    "bytes": 107263,
-    "sha256": "5ed675b3066360057fdf72c8135adaac849b2628ced73df44cf9ec82ac38c2d8"
+    "bytes": 107029,
+    "sha256": "43eca5a6d9650816b063ac03fe45c68ba343ddd3b1bbf6fb50b88435497855ef"
   },
   {
     "path": "docs/screenshots/dashboard-mobile.png",
-    "bytes": 40535,
-    "sha256": "c20d9368afdfe6011178a799ba4d067d10470613f11ce460f66e8520c4df317e"
+    "bytes": 40066,
+    "sha256": "a03e046e2b9352503bf21d15921576380ae6361fba98bbac321a33eabc6da801"
   },
   {
     "path": "docs/UPSTREAM_README.md",
@@ -388,8 +388,8 @@
   },
   {
     "path": "IMPROVEMENTS.md",
-    "bytes": 2663,
-    "sha256": "e92fb8edc0237715494c9993ca17ef54091354f7c012d15ba157621e2a16658c"
+    "bytes": 2558,
+    "sha256": "f8e5764137b81030bfa3d86abb740fdf26feac500e8761458f4973c856786791"
   },
   {
     "path": "INTERVIEW_NOTES.md",
@@ -403,13 +403,18 @@
   },
   {
     "path": "MODEL_CARD.md",
-    "bytes": 3898,
-    "sha256": "180228abcf3abd074f37b7686676b1ba7ec77a4381e23140db9918899eacbbb8"
+    "bytes": 3901,
+    "sha256": "e3f237db65c0a7bd875d4aa4396d75f9d9628ee4eea5423adbc717c2bf267114"
+  },
+  {
+    "path": "NOTICE.md",
+    "bytes": 932,
+    "sha256": "77ceb5101e2d37894a4c43c0a94968992c3a3bac01e2734d1f0e9032c65d3316"
   },
   {
     "path": "PUBLICATION.md",
-    "bytes": 1840,
-    "sha256": "3ac667e59d41a18463a61c13c79e8fbb013901b341c87d4b676e7c8676352079"
+    "bytes": 2139,
+    "sha256": "b72cb608fee7b6bb49ecfe22896e645c2961f686d89ca8f6289d24e76d915277"
   },
   {
     "path": "pytest.ini",
@@ -418,8 +423,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 8041,
-    "sha256": "af4b0f00465c39fe10b51aec698e57a347dbe1cb22668340b14e6628f7e0ff12"
+    "bytes": 8296,
+    "sha256": "fd6a5c6349ed3f2838c66d32e90a4ea74630e8335c52007c49bf242ada4ec754"
   },
   {
     "path": "reports/admission_evaluation.json",
@@ -434,7 +439,7 @@
   {
     "path": "reports/browser_check.json",
     "bytes": 413,
-    "sha256": "2927e7ade585ab8ddf6ff77d3a6cf495c1b570da3a1fdaacda89caf2fa13739d"
+    "sha256": "a8f109e3a33d5493efd7d2f0ced5e32898b7a66d2d1fec6d1185539ad295c3f8"
   },
   {
     "path": "reports/data_provenance.json",
@@ -544,7 +549,7 @@
   {
     "path": "reports/http_check.json",
     "bytes": 2379,
-    "sha256": "405e5c1103348d0b9a31a431a68aa2c23b76ff3c0486de217306ff21849e2ac3"
+    "sha256": "49f6131f5f62cc409a2140ddfc8b25f616dbd47674d780b9c18f1b95032c2434"
   },
   {
     "path": "reports/model_card.md",
@@ -681,8 +686,8 @@
   },
   {
     "path": "src/admission.py",
-    "bytes": 9879,
-    "sha256": "cd4b2f5b94b9e6427947dbf1bf325a3073f07a42289cc77ecf5c9875ac92912b",
+    "bytes": 9873,
+    "sha256": "ff6f1350452d245d8658c6eff49530c787f595f06fdc6478f5d8f85695d11cd7",
     "functions": [
       "split_data",
       "make_baseline",
@@ -849,7 +854,7 @@
   },
   {
     "path": "VERIFICATION.md",
-    "bytes": 6924,
-    "sha256": "c0ffa304cdee5d5c5c32336d12384089a3e14c5a7a59ac60b972dc0726f4d1fe"
+    "bytes": 7461,
+    "sha256": "51a166e3db9b3ae23af777ee8b599fd3e3be8f9f5770e0c2457e1ac1375374fa"
   }
 ]

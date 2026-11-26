@@ -9,7 +9,7 @@ export function StateScreen({ kind, message, onRetry }: Props) {
     return (
       <div className="state-screen">
         <div className="spinner" />
-        <div className="state-title">Loading The Dropout Signal…</div>
+        <div className="state-title">Loading Student Risk Intelligence…</div>
         <div className="state-desc">Pulling live numbers from the pipeline outputs and running SHAP.</div>
       </div>
     )

@@ -1,5 +1,13 @@
 # Local verification — 26 November 2026
 
+Presentation update: the README, implementation notes, dashboard, browser title
+and API title now use standalone Student Engagement Risk Intelligence branding.
+Engineering-contribution labels were removed. Source acknowledgements are in
+`NOTICE.md`; the MIT licence and dataset credits are retained. The 17 tests,
+frontend build/lint and desktop/mobile browser checks were rerun successfully,
+and the screenshots were captured again. Model inputs, training, metrics and
+prediction behavior were not changed by this presentation update.
+
 Executed on Windows 11 Home Single Language 10.0.26200, PowerShell 7.6.9,
 Python 3.13.6, Node 24.22.3, npm 11.6.2, Git 2.52.0; Intel i5-13420H,
 approximately 15.7 GiB RAM. All installs are project-local. Exact Python

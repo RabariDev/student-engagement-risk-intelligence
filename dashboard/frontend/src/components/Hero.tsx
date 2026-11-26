@@ -7,11 +7,11 @@ function pct(x: number, digits = 1) {
 export function Hero({ summary }: { summary: Summary }) {
   return (
     <div className="hero">
-      <p className="eyebrow">Upstream retrospective benchmark · includes both semesters</p>
+      <p className="eyebrow">Retrospective modelling benchmark · includes both semesters</p>
       <h1>Retrospective risk, model explanations and group disparities.</h1>
       <p className="lede">
-        This upstream benchmark uses second-semester outcomes and selects its champion on test ROC-AUC.
-        It is not an admission-time estimate. The independent admission model above uses validation-based selection.
+        This benchmark uses second-semester outcomes and selects its champion on test ROC-AUC.
+        It is not an admission-time estimate. The admission model above uses validation-based selection.
         {' '}
         {summary.total_students.toLocaleString()} students in, one {summary.champion_display_name} classifier out —
         registered in the MLflow Model Registry and scored against a held-out test set (

@@ -1,8 +1,8 @@
-# The Dropout Signal -- Dashboard Frontend
+# Student Engagement Risk Intelligence — Dashboard
 
 React (Vite + TypeScript) frontend for the results dashboard. Fetches
 live data from the FastAPI backend in `../backend` -- see the root
-`README.md`'s "Dashboard" section for full run instructions.
+`SETUP_WINDOWS.md` for full run instructions.
 
 ```bash
 npm install

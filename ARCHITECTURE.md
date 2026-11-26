@@ -3,12 +3,12 @@
 ```mermaid
 flowchart TD
   Raw[Real UCI CSV + provenance] --> Bronze[Bronze Delta: source fidelity]
-  Bronze --> Silver[Silver Delta: upstream features]
+  Bronze --> Silver[Silver Delta: semester features]
   Silver --> Legacy[LR / XGBoost retrospective benchmark]
   Legacy --> Tracking[Local MLflow SQLite + artifacts]
   Legacy --> Audit[SHAP + group audit + exploratory mitigation]
   Audit --> Gold[Gold Delta: risk tiers and factors]
-  Gold --> API[FastAPI legacy dashboard endpoints]
+  Gold --> API[FastAPI dashboard endpoints]
   Raw --> Contract[Admission allowlist: ten inputs]
   Contract --> Split[60 / 20 / 20 stratified split]
   Split --> Fit[Train-only preprocessing + baseline / CV calibration]
@@ -21,11 +21,11 @@ flowchart TD
   V1 --> React
 ```
 
-`src/` and `databricks_notebooks/` are the original local/cloud paths. The
-independent `src/admission.py` workflow is a RabariDev contribution. It reads
-the same genuine source, but bypasses globally fitted Silver transformations.
-The original output and the new model deliberately have distinct artifact
-locations, experiment names, endpoints and UI descriptions.
+`src/` contains the local pipeline and `databricks_notebooks/` contains its
+optional cloud counterpart. `src/admission.py` implements admission-time
+prediction using the raw dataset and train-only preprocessing. The retrospective
+and admission workflows have distinct artifact locations, experiment names,
+endpoints and dashboard sections because their feature timing differs.
 
 Admission features: application mode, course, previous qualification,
 application order, previous qualification grade, admission grade, age at

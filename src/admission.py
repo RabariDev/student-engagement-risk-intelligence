@@ -1,4 +1,4 @@
-"""RabariDev contribution: admission-time contract, isolated fit/selection/evaluation.
+"""Admission-time contract and isolated fitting, model selection and evaluation.
 
 Uses the real Bronze CSV, never the globally imputed/normalized Silver features.
 """

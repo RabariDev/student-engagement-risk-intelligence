@@ -1,6 +1,6 @@
 # Admission-time model card
 
-Owner of engineering adaptation: RabariDev. Upstream software: DEADSERPENT.
+Project maintainer: RabariDev. Source acknowledgements: `NOTICE.md`.
 Model contract: `1.0`; task: binary classification of Dropout versus
 Enrolled/Graduate in the public UCI 697 cohort. Source and separate dataset
 licence: `DATA_LICENSE.md`. Dataset hashes: `reports/data_provenance.json`.
@@ -43,7 +43,7 @@ counts, observed/predicted positive rates, TPR/recall, FPR and performance.
 Groups under 50 are flagged. Single-class groups have null ROC-AUC. These are
 descriptive comparisons, with no fairness thresholds deployed and no guarantee
 of equal treatment. Excluded sensitive inputs can have correlated proxies in
-course, age and application pathway. The upstream financial-stress group is
+course, age and application pathway. The retrospective financial-stress group is
 a constructed proxy and should not be interpreted as measured household income.
 
 SHAP uses 32 real training background rows and permutation explanations of
@@ -55,7 +55,7 @@ Top-three factors are not a complete decomposition or causal intervention advice
 Main limitations: single Portuguese institution, static snapshot, unresolved
 outcomes for Enrolled records treated as negative, no temporal split, label
 censoring, coarse categorical codes and missing real-time engagement signals.
-The upstream model includes second-semester outcomes and has test selection
+The retrospective model includes second-semester outcomes and has test selection
 bias; its metrics are separately labelled retrospective and are not evidence
 for this admission model. OULAD is a separate cohort, not an external validation
 of the fitted UCI model. No optional OULAD run is claimed here.

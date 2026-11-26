@@ -6,6 +6,11 @@ Target: `RabariDev/student-engagement-risk-intelligence`.
 [RabariDev/student-engagement-risk-intelligence](https://github.com/RabariDev/student-engagement-risk-intelligence).
 Visibility: public; default branch: `main`.
 
+Project presentation uses standalone Student Engagement Risk Intelligence
+branding maintained by RabariDev. The repository description, README and
+dashboard describe platform capabilities; source acknowledgements are in
+`NOTICE.md` alongside the unchanged MIT licence and separate dataset credits.
+
 GitHub connector and Git Credential Manager both authenticated as RabariDev.
 The target was absent before creation. Created an empty repository and pushed
 normally; no force-push, remote replacement or existing repository overwrite.

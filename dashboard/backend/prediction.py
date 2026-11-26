@@ -1,4 +1,4 @@
-"""Versioned admission-time serving API, contributed by RabariDev."""
+"""Versioned admission-time prediction API for Student Risk Intelligence."""
 import json
 import math
 from typing import Annotated
