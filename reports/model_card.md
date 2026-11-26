@@ -1,15 +1,15 @@
 # Model Card -- The Dropout Signal
 
-MLflow tracking URI: `sqlite:///D:/The Dropout Signal/mlflow_store/mlflow.db`  
+MLflow tracking URI: `sqlite:///C:/Users/Dev/Downloads/The-Dropout-Signal-main/The-Dropout-Signal-main/mlflow_store/mlflow.db`  
 MLflow experiment: `/dropout_signal`  
-Registered model: `dropout_signal_risk_model` (version 6, alias `champion`)  
+Registered model: `dropout_signal_risk_model` (version 1, alias `champion`)  
 
 ## Candidates
 
 | Model | Accuracy | Precision | Recall | F1 | ROC-AUC | PR-AUC |
 |---|---|---|---|---|---|---|
 | Logistic Regression (baseline) | 0.8701 | 0.7826 | 0.8239 | 0.8027 | 0.9281 | 0.8954 |
-| XGBoost (tree) | 0.8814 | 0.7954 | 0.8486 | 0.8211 | 0.9392 | 0.9110 |
+| XGBoost (tree) | 0.8780 | 0.7933 | 0.8380 | 0.8151 | 0.9393 | 0.9110 |
 
 **Champion: xgboost_tree** (selected on held-out test ROC-AUC).
 

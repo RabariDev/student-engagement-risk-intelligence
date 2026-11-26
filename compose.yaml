@@ -1,0 +1,34 @@
+services:
+  train:
+    build: .
+    command: ["python", "scripts/train_all.py"]
+    profiles: ["training"]
+    volumes: &artifacts
+      - model-data:/app/models
+      - delta-data:/app/data/delta
+      - tracking-data:/app/mlflow_store
+      - run-data:/app/mlruns
+      - report-data:/app/reports
+  api:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: *artifacts
+  dashboard:
+    build: dashboard/frontend
+    ports: ["127.0.0.1:8080:80"]
+    depends_on:
+      api:
+        condition: service_healthy
+  mlflow:
+    build: .
+    command: ["mlflow", "ui", "--host", "0.0.0.0", "--port", "5000", "--backend-store-uri", "sqlite:////app/mlflow_store/mlflow.db", "--allowed-hosts", "localhost:5000,127.0.0.1:5000"]
+    ports: ["127.0.0.1:5000:5000"]
+    volumes: *artifacts
+    healthcheck:
+      disable: true
+volumes:
+  model-data:
+  delta-data:
+  tracking-data:
+  run-data:
+  report-data:

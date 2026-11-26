@@ -642,3 +642,21 @@ footer {
 ::selection {
   background: color-mix(in srgb, var(--accent) 30%, transparent);
 }
+
+.admission-panel { margin: 24px 0 40px; padding: 24px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface, white); }
+.admission-panel p { margin: 12px 0; line-height: 1.6; }
+.admission-panel textarea { display: block; width: 100%; margin: 12px 0; padding: 12px; font: 13px monospace; color: #17212b; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; }
+.admission-panel button { padding: 10px 18px; background: #164e63; color: white; border: 0; border-radius: 6px; cursor: pointer; }
+.admission-panel button:disabled { opacity: .6; }
+.admission-panel summary { cursor: pointer; padding: 12px 0; font-weight: 600; }
+.admission-table { overflow-x: auto; }
+.admission-table td, .admission-table th { padding: 10px; text-align: left; }
+.admission-panel [role=alert] { color: #a41313; overflow-wrap: anywhere; }
+
+.two-col > *, .card-head > * { min-width: 0; }
+@media (max-width: 600px) {
+  .brand, .topbar-meta { flex-wrap: wrap; }
+  .card { padding: 20px 16px; min-width: 0; }
+  .hbar-row { grid-template-columns: 90px minmax(0, 1fr) auto; gap: 8px; }
+  .hbar-meta { min-width: 0; max-width: 110px; }
+}

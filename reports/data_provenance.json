@@ -1,0 +1,11 @@
+{
+  "source": "https://archive.ics.uci.edu/static/public/697/predict+students+dropout+and+academic+success.zip",
+  "checked_at": "2026-11-26T15:32:16.463657+00:00",
+  "archive_sha256": "e90e55fd65ec462ae283ebeb2cca409319e3460ed898d8754f62fb35cc83a65d",
+  "local_csv_sha256": "19737f02127e85ef29af536e46888a7721b6c530c3e1c6aedfbb09109c030a71",
+  "official_csv_sha256": "3ef126de5cefff26eb11fbb4237f1a1401cb64b488e2f1d598c23cedeb4c45ae",
+  "byte_identical": false,
+  "csv_records_identical": true,
+  "records_including_header": 4425,
+  "newline_normalized_identical": true
+}

@@ -6,7 +6,7 @@ export function TopBar({ summary }: { summary: Summary }) {
       <div className="topbar-inner">
         <div className="brand">
           <span className="brand-mark" />
-          <span className="brand-name">The Dropout Signal</span>
+          <span className="brand-name">Student Risk Intelligence</span>
           <span className="brand-sub">Model Dashboard</span>
         </div>
         <div className="topbar-meta">

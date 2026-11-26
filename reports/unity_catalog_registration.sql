@@ -7,11 +7,11 @@ CREATE SCHEMA IF NOT EXISTS dropout_signal.student_success;
 
 CREATE TABLE IF NOT EXISTS dropout_signal.student_success.at_risk_students
 USING DELTA
-LOCATION 'D:\The Dropout Signal\data\delta\gold\at_risk_students';
+LOCATION 'C:\Users\Dev\Downloads\The-Dropout-Signal-main\The-Dropout-Signal-main\data\delta\gold\at_risk_students';
 
 CREATE TABLE IF NOT EXISTS dropout_signal.student_success.fairness_metrics
 USING DELTA
-LOCATION 'D:\The Dropout Signal\data\delta\gold\fairness_metrics';
+LOCATION 'C:\Users\Dev\Downloads\The-Dropout-Signal-main\The-Dropout-Signal-main\data\delta\gold\fairness_metrics';
 
 COMMENT ON TABLE dropout_signal.student_success.at_risk_students IS
   'Gold output of The Dropout Signal pipeline: one row per scored student with risk_score, risk_tier (low/medium/high), recommended_action, and top-3 SHAP risk factors.';

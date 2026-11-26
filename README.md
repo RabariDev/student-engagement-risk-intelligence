@@ -1,156 +1,182 @@
-# The Dropout Signal
+# Student Engagement Risk Intelligence
 
-![Python](https://img.shields.io/badge/python-3.11-blue)
-![MLflow](https://img.shields.io/badge/MLflow-3.11-0194E2)
-![XGBoost](https://img.shields.io/badge/XGBoost-3.2-brightgreen)
-![Delta Lake](https://img.shields.io/badge/Delta%20Lake-1.5-00ADD4)
-![FastAPI](https://img.shields.io/badge/FastAPI-backend-009688)
-![React](https://img.shields.io/badge/React-frontend-61DAFB)
-![License](https://img.shields.io/badge/license-MIT-lightgrey)
+A locally executable ML engineering portfolio: real student outcome data,
+Delta Lake Bronze/Silver/Gold layers, MLflow tracking/registry, model evaluation,
+SHAP, subgroup audits, FastAPI and React.
 
-**The Dropout Signal** is an end-to-end machine learning pipeline that
-predicts student dropout risk, explains each prediction with SHAP, audits the
-model for fairness across gender and socioeconomic lines, and produces
-intervention-ready outputs — built on a Bronze → Silver → Gold medallion
-architecture with MLflow experiment tracking and a Model Registry.
+Adapted by **RabariDev** from **DEADSERPENT's
+[The Dropout Signal](https://github.com/DEADSERPENT/The-Dropout-Signal)**.
+The original MIT licence/copyright remain in `LICENSE`. Historical documentation
+is retained in `docs/UPSTREAM_README.md`, `DOCUMENT.md` and
+`docs/upstream_reports/`; those claims are not new execution evidence.
 
-**Dataset**: [UCI "Predict Students' Dropout and Academic Success"](https://doi.org/10.24432/C5MC89)
-(4,424 students, CC BY 4.0).
+## Independent engineering work
 
-For the full narrative write-up (methodology, results, fairness findings, bugs
-found and fixed), see [`DOCUMENT.md`](DOCUMENT.md). Generated per-stage
-reports live in [`reports/`](reports/).
+The original seven-stage pipeline and dashboard are preserved. RabariDev's
+contributions add an admission-time feature contract, calibrated model
+comparison, train/validation/test separation, calibration/subgroup metrics,
+versioned prediction/readiness endpoints, strict validation and API tests,
+dashboard prediction/explanation controls, Windows dependency repairs,
+Docker support and a reproducible smoke runner. See `IMPROVEMENTS.md` for
+ownership and `SETUP_AUDIT.md` for discovered problems.
+
+## Dataset and prediction timing
+
+Real data: [Predict Students' Dropout and Academic Success, UCI 697](https://doi.org/10.24432/C5MC89),
+4,424 records, 36 source features and three outcomes. Creators: Realinho,
+Vieira Martins, Machado and Baptista (2021). Dataset licence:
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), separate from MIT
+software. The bundled CSV matches the official download's parsed records;
+only line endings differ. Attribution: `DATA_LICENSE.md`; hashes:
+`reports/data_provenance.json`. No synthetic evaluation data are substituted.
+
+The original benchmark uses both semesters, global Silver transformations and
+test-based champion selection. It is a retrospective demonstration. The new
+admission model uses ten allowlisted enrollment inputs, train-only preprocessing,
+baseline/calibrated logistic regression and validation Brier score for selection
+before test evaluation. See `docs/FEATURE_AVAILABILITY.md`. Static UCI records
+are not real-time engagement measurements.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    A[Raw CSV] --> B[Bronze]
-    B --> C[Silver]
-    C --> D[Train + MLflow]
-    D --> E[SHAP]
-    D --> F[Fairness audit]
-    E --> G[Gold]
-    F --> G
-    G --> H[Dashboard]
+  CSV[Real UCI CSV] --> Bronze[Bronze Delta]
+  Bronze --> Silver[Silver Delta]
+  Silver --> Benchmark[Original LR / XGBoost]
+  Benchmark --> Audit[SHAP + fairness]
+  Audit --> Gold[Gold Delta]
+  CSV --> Admission[Admission allowlist + 60/20/20 split]
+  Admission --> Models[Baseline / calibrated LR]
+  Models --> Evaluation[Validation selection + test evaluation]
+  Benchmark --> MLflow[Local MLflow]
+  Evaluation --> MLflow
+  Evaluation --> V1[Versioned inference API]
+  Gold --> API[Existing dashboard API]
+  V1 --> Dashboard[React dashboard]
+  API --> Dashboard
 ```
 
-Two logic-identical implementations ship in this repo:
+Details: `ARCHITECTURE.md`. Databricks notebooks remain an optional upstream
+mirror; local execution requires no paid cloud service.
 
-| | Location | Engine | Purpose |
-|---|---|---|---|
-| **Local pipeline** | `src/`, `run_pipeline.py` | `deltalake` + pandas/sklearn/xgboost + MLflow (SQLite backend) | Runs end-to-end with no cluster. Produced every number in `reports/`. |
-| **Databricks notebooks** | `databricks_notebooks/` | PySpark + Delta Lake + MLflow (Databricks-managed) + Unity Catalog | Native mirror, validated on a live cluster — see [`docs/databricks_setup.md`](docs/databricks_setup.md). |
+## Setup and training
 
-Both follow the same three layers:
+Verified host: Windows 11, Python 3.13.6, Node 24.22.3, npm 11.6.2,
+Git 2.52.0. Use the inner extracted folder containing `run_pipeline.py`.
 
-1. **Bronze** — raw ingestion, column normalization only, no business logic.
-2. **Silver** — null cleaning and feature engineering (grade delta, absenteeism
-   trend, financial stress index).
-3. **Gold** — one row per scored student: `risk_score`, `risk_tier`,
-   `recommended_action`, and top-3 SHAP risk factors.
-
-## Results at a glance
-
-- **Champion model**: XGBoost, ROC-AUC 0.939 (vs. 0.928 for the Logistic
-  Regression baseline). Registered in the MLflow Model Registry as
-  `dropout_signal_risk_model`, alias `champion`.
-- **Gold table**: 885 scored students — 251 high risk, 117 medium, 517 low.
-  85.7% of the "high" tier actually dropped out, indicating strong separation
-  between high- and low-risk students on the held-out test set.
-- **Fairness audit**: demographic parity fails the four-fifths rule for both
-  `gender` and `socioeconomic_group`, consistent with observed differences in
-  dropout prevalence across groups, while still motivating the equal-
-  opportunity and mitigation analysis that follows. A follow-up pass
-  (`src/fairness_mitigation.py`) tests per-group threshold post-processing and
-  reports both the successful and unsuccessful mitigation outcomes. Full
-  write-up in `reports/fairness_audit.md`.
-- **Extended validation (OULAD)**: a parallel pipeline on the Open University
-  Learning Analytics clickstream dataset (10.6M-row VLE log → engagement
-  features → XGBoost, ROC-AUC 0.943), confirming the approach generalizes to
-  a second, independent dataset.
-- **Interactive dashboard** (FastAPI + React): visualizes risk scores, SHAP
-  explanations, fairness metrics, and intervention recommendations, computed
-  live from the pipeline's own output files.
-
-All reported metrics come from a single fixed, stratified train/test split
-(`RANDOM_STATE = 42`) and are reproducible by rerunning the pipeline.
-
-## Quick start
-
-```bash
-pip install -r requirements.txt
-python run_pipeline.py            # core 7-step pipeline
-python run_pipeline.py --bonus    # + OULAD extended-validation pipeline
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+$env:PYTHONUTF8 = '1'
+$env:OMP_NUM_THREADS = '1'
+$env:ML_JOBS = '1'
+.\.venv\Scripts\python.exe scripts/verify_data.py
+.\.venv\Scripts\python.exe run_pipeline.py
+.\.venv\Scripts\python.exe -m src.admission
+.\.venv\Scripts\python.exe -m pytest -q
 ```
 
-Each stage can also be run individually:
+Full guide: `SETUP_WINDOWS.md`. Activation is optional.
+`requirements-lock-windows.txt` records tested transitive versions;
+`requirements.upstream.txt` preserves the incompatible original pins for audit.
 
-```bash
-python -m src.bronze
-python -m src.silver
-python -m src.train
-python -m src.fairness
-python -m src.fairness_mitigation
-python -m src.explain
-python -m src.gold
-python -m src.bonus_oulad
+Start API from project root:
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn dashboard.backend.main:app --host 127.0.0.1 --port 8000
 ```
 
-Browse experiments and the Model Registry:
+Start React in a separate terminal from `dashboard/frontend`:
 
-```bash
-mlflow ui --backend-store-uri sqlite:///mlflow_store/mlflow.db
+```powershell
+npm ci
+npm run dev -- --host 127.0.0.1
 ```
 
-### Dashboard
+If Node exists without npm, use `scripts/bootstrap_npm.py` and the project-local
+npm commands in `SETUP_WINDOWS.md`. Open [dashboard](http://127.0.0.1:5173)
+and [API docs](http://127.0.0.1:8000/docs).
 
-Requires the local pipeline to have been run at least once.
+## Inference
 
-```bash
-# terminal 1 — from the repo root
-pip install -r dashboard/backend/requirements.txt
-uvicorn dashboard.backend.main:app --reload --port 8000
+`GET /health`: liveness. `GET /api/v1/health`: admission readiness.
+`GET /api/v1/evaluation`: aggregate measured evidence.
+`POST /api/v1/predict` accepts this real public UCI example:
 
-# terminal 2
-cd dashboard/frontend
-npm install
-npm run dev
+```json
+{
+  "features": {
+    "application_mode": 17, "course": 171, "previous_qualification": 1,
+    "application_order": 5, "previous_qualification_grade": 122.0,
+    "admission_grade": 127.3, "age_at_enrollment": 20,
+    "daytime_evening_attendance": 1, "displaced": 1, "international": 0
+  },
+  "explain": true
+}
 ```
 
-Open `http://localhost:5173`.
+The response includes probability, illustrative risk tier, model checksum,
+prediction-time contract, limitations and three probability-space SHAP factors.
+Invalid/missing/extra inputs or unsupported codes return 422; unavailable
+artifacts return 503. The dashboard admission panel uses the same endpoint.
 
-### Databricks cluster
+## Verified results and reproducibility
 
-The `databricks_notebooks/` mirror runs the same pipeline on PySpark + Unity
-Catalog and has been validated end-to-end on a live workspace. See
-[`docs/databricks_setup.md`](docs/databricks_setup.md) for import and run
-steps.
+Actual local results are in `VERIFICATION.md` and
+`reports/admission_evaluation.json`: precision, recall, F1, average precision
+(PR-AUC), ROC-AUC, confusion matrices, Brier/log loss, calibration bins/ECE and
+subgroup counts/TPR/FPR. Original benchmark results are reported separately
+because feature timing and selection methodology differ.
 
-## Repository layout
+Measured on 885 test records on 26 November 2026:
 
+| Model | ROC-AUC | PR-AUC | Precision | Recall | F1 | Brier |
+|---|---|---|---|---|---|---|
+| Admission LR (selected) | 0.7491 | 0.5967 | 0.6623 | 0.3592 | 0.4658 | 0.1800 |
+| Admission calibrated LR | 0.7491 | 0.5969 | 0.6739 | 0.3275 | 0.4408 | 0.1805 |
+| Original retrospective XGBoost | 0.9393 | 0.9110 | 0.7933 | 0.8380 | 0.8151 | Not evaluated |
+
+The admission baseline won validation Brier (0.185540 versus 0.185828).
+Its recall at threshold 0.5 is only 35.9%; this is an important limitation
+for outreach screening. The retrospective model has later information and
+test-based selection, so its larger score is not a fair admission-time comparison.
+
+Local checks: 17 tests passed; original seven-stage run completed; admission
+training/explanations completed; resumed smoke passed; 19 real HTTP checks
+passed; desktop/mobile browser prediction and validation checks passed.
+Docker was unavailable. Exact methodology and observed errors: `VERIFICATION.md`.
+
+Captured local dashboard (26 November 2026):
+
+![Local dashboard showing both model workflows](docs/screenshots/dashboard-desktop.png)
+
+[Explained admission prediction](docs/screenshots/admission-prediction.png) ·
+[Mobile dashboard](docs/screenshots/dashboard-mobile.png)
+
+Reproduce both real-data workflows, tests and the dashboard build:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/smoke.py
+.\.venv\Scripts\python.exe -m mlflow ui --host 127.0.0.1 --port 5000 --backend-store-uri sqlite:///mlflow_store/mlflow.db
 ```
-src/                            Local pipeline (deltalake + pandas/sklearn/xgboost + MLflow)
-databricks_notebooks/           Native PySpark + Delta + Unity Catalog mirror
-dashboard/                      FastAPI backend + React frontend, reads live from pipeline outputs
-docs/                           Setup guides beyond the Quick Start (Databricks cluster)
-run_pipeline.py                 Orchestrator for the local pipeline
-data/raw/                       Source CSVs (UCI dropout + OULAD)
-data/delta/                     Bronze / Silver / Gold Delta tables (generated)
-mlflow_store/                   MLflow SQLite tracking DB (generated)
-mlruns/                         MLflow run artifacts -- models, plots (generated)
-models/                         Serialized champion model + holdout split + SHAP outputs (generated)
-reports/                        Generated markdown/SQL write-ups
-reports/databricks_cluster_run/ Exported evidence from a live-cluster run
-LICENSE                         MIT
-```
 
-## Evaluation criteria mapping
+Generated student-level outputs, models and tracking databases are excluded
+from Git. Seeds, hashes, MLflow run IDs and split membership are persisted
+locally; aggregate evidence is published. Optional OULAD inputs are absent:
+its historical claims are not reproduced results or external validation of
+the fitted UCI model. No uncaptured screenshots are claimed.
 
-| Criterion | Weight | Where |
-|---|---|---|
-| Pipeline architecture (Bronze/Silver/Gold discipline) | 20% | `src/bronze.py`, `src/silver.py`, `src/gold.py`, `reports/schema.md` |
-| Feature engineering depth & creativity | 20% | `src/silver.py`, `reports/feature_engineering.md` |
-| Model performance & MLflow experiment hygiene | 20% | `src/train.py`, `reports/model_card.md`, MLflow registry |
-| Fairness audit -- metrics, documentation, honest findings | 25% | `src/fairness.py`, `reports/fairness_audit.md` |
-| Explainability & Gold table output quality | 15% | `src/explain.py`, `src/gold.py`, `reports/shap_explainability.md`, `reports/gold_table_summary.md` |
+Docker configuration is provided in `compose.yaml`; Docker was absent on this
+host. Commands and runtime verification status are in `SETUP_WINDOWS.md` and
+`VERIFICATION.md`.
+
+## Limitations
+
+Research demonstration for supportive human review. Single-institution static
+cohort, unresolved Enrolled outcomes treated as negative, no temporal/external
+validation, confidence intervals or measured intervention benefit. Institutional
+capture timestamps must validate feature availability. SHAP associations do not
+establish causes; subgroup metrics do not certify fairness and proxies remain.
+Risk tiers are unvalidated heuristics. The localhost API has no production
+authentication/rate limits. Read `MODEL_CARD.md` before interpreting predictions.

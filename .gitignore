@@ -19,3 +19,17 @@ dashboard/frontend/dist/
 
 # Secrets
 .env
+.env.*
+!.env.example
+.venv/
+.tools/
+.pytest_cache/
+logs/
+tmp/
+*.log
+*.db
+*.db-shm
+*.db-wal
+*.tsbuildinfo
+models/engagement/
+reports/local_run/

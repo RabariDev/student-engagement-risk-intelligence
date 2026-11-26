@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { api } from './api/client'
+import { AdmissionRisk } from './components/AdmissionRisk'
 import type {
   AtRiskStudent,
   FairnessAttribute,
@@ -66,13 +67,14 @@ function App() {
     load()
   }, [load])
 
-  if (error) return <StateScreen kind="error" message={error} onRetry={load} />
+  if (error) return <><div className="wrap"><AdmissionRisk /></div><StateScreen kind="error" message={error} onRetry={load} /></>
   if (!data) return <StateScreen kind="loading" />
 
   return (
     <>
       <TopBar summary={data.summary} />
       <div className="wrap">
+        <AdmissionRisk />
         <Hero summary={data.summary} />
         <div className="stack">
           <ModelPerformance rows={data.modelPerformance} />

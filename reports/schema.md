@@ -1,7 +1,7 @@
 # Bronze Layer Schema -- `students`
 
 Source file: `uci_dropout.csv`  
-Delta path: `D:\The Dropout Signal\data\delta\bronze\students`  
+Delta path: `C:\Users\Dev\Downloads\The-Dropout-Signal-main\The-Dropout-Signal-main\data\delta\bronze\students`  
 Row count: 4424  
 Column count: 40  
 
@@ -9,7 +9,7 @@ Bronze preserves raw fidelity: only column names are normalized to snake_case an
 
 | Column | Dtype | Nulls | Description |
 |---|---|---|---|
-| `student_id` | str | 0 | Synthetic stable identifier assigned at ingestion (row order). Primary key for all downstream layers. |
+| `student_id` | object | 0 | Synthetic stable identifier assigned at ingestion (row order). Primary key for all downstream layers. |
 | `marital_status` | int64 | 0 | Categorical code. 1=single, 2=married, 3=widower, 4=divorced, 5=facto union, 6=legally separated. |
 | `application_mode` | int64 | 0 | Categorical code for the admission channel/method used to apply. |
 | `application_order` | int64 | 0 | Preference order of this course choice (0=first choice ... 9=last choice). |
@@ -46,6 +46,6 @@ Bronze preserves raw fidelity: only column names are normalized to snake_case an
 | `unemployment_rate` | float64 | 0 | National unemployment rate (%) at time of enrollment - macroeconomic context. |
 | `inflation_rate` | float64 | 0 | National inflation rate (%) at time of enrollment - macroeconomic context. |
 | `gdp` | float64 | 0 | National GDP growth rate at time of enrollment - macroeconomic context. |
-| `target` | str | 0 | Raw 3-class outcome label: Dropout / Enrolled / Graduate. |
-| `_ingested_at` | str | 0 | UTC ingestion timestamp (pipeline metadata). |
-| `_source_file` | str | 0 | Name of the source CSV this row was ingested from (pipeline metadata). |
+| `target` | object | 0 | Raw 3-class outcome label: Dropout / Enrolled / Graduate. |
+| `_ingested_at` | object | 0 | UTC ingestion timestamp (pipeline metadata). |
+| `_source_file` | object | 0 | Name of the source CSV this row was ingested from (pipeline metadata). |

@@ -11,6 +11,7 @@ SHAP, Gold table) so none of them score the training population.
 Run: python -m src.train
 """
 import json
+import os
 import warnings
 
 import joblib
@@ -52,8 +53,9 @@ from xgboost import XGBClassifier
 from src import config
 from src.silver import ENGINEERED_FEATURE_COLS, RAW_FEATURE_COLS
 
-N_SEARCH_ITER = 30
-CV_FOLDS = 5
+N_SEARCH_ITER = int(os.getenv("ML_SEARCH_ITER", "30"))
+CV_FOLDS = int(os.getenv("ML_CV_FOLDS", "5"))
+ML_JOBS = int(os.getenv("ML_JOBS", "1"))
 
 FEATURE_COLS = RAW_FEATURE_COLS + ENGINEERED_FEATURE_COLS
 ID_COLS = ["student_id", "gender", "socioeconomic_group", "target"]
@@ -138,7 +140,7 @@ def train_logistic_regression(X_train, y_train, X_test, y_test):
         cv = StratifiedKFold(n_splits=CV_FOLDS, shuffle=True, random_state=config.RANDOM_STATE)
         search = RandomizedSearchCV(
             base_pipe, param_distributions, n_iter=N_SEARCH_ITER, cv=cv,
-            scoring="roc_auc", random_state=config.RANDOM_STATE, n_jobs=-1, refit=True,
+            scoring="roc_auc", random_state=config.RANDOM_STATE, n_jobs=ML_JOBS, refit=True,
         )
         search.fit(X_train, y_train)
         _log_cv_results(search, "logreg")
@@ -168,7 +170,7 @@ def train_xgboost(X_train, y_train, X_test, y_test):
         mlflow.log_param("scale_pos_weight", scale_pos_weight)
 
         base_model = XGBClassifier(
-            scale_pos_weight=scale_pos_weight, eval_metric="logloss",
+            scale_pos_weight=scale_pos_weight, eval_metric="logloss", n_jobs=ML_JOBS,
             random_state=config.RANDOM_STATE,
         )
         param_distributions = {
@@ -183,7 +185,7 @@ def train_xgboost(X_train, y_train, X_test, y_test):
         cv = StratifiedKFold(n_splits=CV_FOLDS, shuffle=True, random_state=config.RANDOM_STATE)
         search = RandomizedSearchCV(
             base_model, param_distributions, n_iter=N_SEARCH_ITER, cv=cv,
-            scoring="roc_auc", random_state=config.RANDOM_STATE, n_jobs=-1, refit=True,
+            scoring="roc_auc", random_state=config.RANDOM_STATE, n_jobs=ML_JOBS, refit=True,
         )
         search.fit(X_train, y_train)
         _log_cv_results(search, "xgboost")

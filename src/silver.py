@@ -76,7 +76,7 @@ def clean_nulls(df: pd.DataFrame) -> pd.DataFrame:
             df[col] = df[col].fillna(median)
             print(f"[silver] filled {n_null} nulls in `{col}` with median={median}")
 
-    categorical_cols = df.select_dtypes(include=["object", "str"]).columns
+    categorical_cols = df.select_dtypes(include=["object", "string"]).columns
     for col in categorical_cols:
         n_null = df[col].isnull().sum()
         if n_null:

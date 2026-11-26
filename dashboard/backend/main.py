@@ -7,6 +7,7 @@ results, and explanations. No database -- results stay current with
 whatever `python run_pipeline.py` last produced.
 """
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -23,6 +24,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from src import config
+from dashboard.backend.prediction import router as prediction_router
 from src.column_dictionary import FRIENDLY_LABELS
 
 # Import from silver instead of train to avoid pulling in mlflow, which
@@ -32,11 +34,12 @@ from src.silver import ENGINEERED_FEATURE_COLS, RAW_FEATURE_COLS
 FEATURE_COLS = RAW_FEATURE_COLS + ENGINEERED_FEATURE_COLS
 
 app = FastAPI(title="The Dropout Signal API")
+app.include_router(prediction_router)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
-    allow_methods=["GET"],
+    allow_origins=os.getenv("API_CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173,http://localhost:8080").split(","),
+    allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
 

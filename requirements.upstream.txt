@@ -1,0 +1,17 @@
+# Core pipeline dependencies -- pinned to the versions this project was
+# built and tested against.
+pandas==3.0.3
+numpy==2.2.6
+pyarrow==23.0.1
+scikit-learn==1.8.0
+xgboost==3.2.0
+deltalake==1.5.0
+mlflow==3.11.1
+shap==0.51.0
+matplotlib==3.10.8
+
+# Note: mlflow 3.11.1's own metadata declares `pandas<3` as a soft
+# dependency ceiling. This project was built and fully tested against
+# pandas 3.0.3 with no functional issues (only a harmless dependency
+# resolver warning on install) -- documenting it here rather than pinning
+# to an older pandas that would need every other pin re-validated.

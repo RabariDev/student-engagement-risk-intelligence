@@ -8,6 +8,7 @@ in databricks_notebooks/ for execution on an actual Databricks cluster
 with PySpark + Unity Catalog.
 """
 from pathlib import Path
+import os
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -26,7 +27,7 @@ REPORTS_DIR = ROOT / "reports"
 MODELS_DIR = ROOT / "models"
 
 MLFLOW_DB = ROOT / "mlflow_store" / "mlflow.db"
-MLFLOW_TRACKING_URI = f"sqlite:///{MLFLOW_DB.as_posix()}"
+MLFLOW_TRACKING_URI = os.getenv("MLFLOW_TRACKING_URI", f"sqlite:///{MLFLOW_DB.as_posix()}")
 # Artifacts (model files, plots) land in ./mlruns -- MLflow's default local
 # artifact root when using a sqlite backend store without an explicit
 # --default-artifact-root.
