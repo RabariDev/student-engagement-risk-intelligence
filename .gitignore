@@ -1,0 +1,35 @@
+# Generated pipeline outputs (regenerate with `python run_pipeline.py`)
+data/delta/
+data/raw/oulad/
+mlflow_store/
+mlruns/
+models/*.joblib
+models/*.parquet
+models/*.png
+models/*.json
+models/*.csv
+models/oulad_bonus/
+*.pyc
+__pycache__/
+.ipynb_checkpoints/
+
+# Dashboard (dashboard/backend has no separate deps beyond the ones above)
+dashboard/frontend/node_modules/
+dashboard/frontend/dist/
+
+# Secrets
+.env
+.env.*
+!.env.example
+.venv/
+.tools/
+.pytest_cache/
+logs/
+tmp/
+*.log
+*.db
+*.db-shm
+*.db-wal
+*.tsbuildinfo
+models/engagement/
+reports/local_run/

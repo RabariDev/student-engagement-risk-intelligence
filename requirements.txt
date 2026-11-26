@@ -1,0 +1,14 @@
+# Core pipeline dependencies -- pinned to the versions this project was
+# built and tested against.
+pandas==2.3.3
+numpy==2.2.6
+pyarrow==23.0.1
+scikit-learn==1.8.0
+xgboost==3.2.0
+deltalake==1.5.0
+mlflow==3.11.1
+shap==0.51.0
+matplotlib==3.10.8
+
+# pandas<3 is a required MLflow constraint. Original pins are retained
+# in requirements.upstream.txt for audit, not for installation.

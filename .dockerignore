@@ -1,0 +1,17 @@
+.git
+.venv
+.tools
+**/node_modules
+**/dist
+**/__pycache__
+.pytest_cache
+.env
+.env.*
+!.env.example
+models
+data/delta
+data/raw/oulad
+mlflow_store
+mlruns
+*.log
+tmp

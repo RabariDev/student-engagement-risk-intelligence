@@ -1,0 +1,5 @@
+# Dashboard API dependencies. Data-science deps (pandas, deltalake, joblib,
+# shap, xgboost, scikit-learn) are already pinned in the repo-root
+# requirements.txt -- install both when setting up this backend.
+fastapi==0.121.3
+uvicorn[standard]==0.38.0

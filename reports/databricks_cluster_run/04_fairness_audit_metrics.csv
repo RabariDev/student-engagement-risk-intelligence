@@ -1,0 +1,5 @@
+attribute,group,n,actual_dropout_rate,predicted_positive_rate,true_positive_rate,false_positive_rate,precision,demographic_parity_gap,demographic_parity_ratio,equal_opportunity_gap,equal_opportunity_ratio,passes_four_fifths_rule_dp
+gender,female,564,0.2447,0.2553,0.7971,0.0798,0.7639,0.2276,0.5287,0.0796,0.9092,false
+gender,male,321,0.4548,0.4829,0.8767,0.1543,0.8258,0.2276,0.5287,0.0796,0.9092,false
+socioeconomic_group,higher_stress,462,0.4307,0.4654,0.8844,0.1483,0.8186,0.2668,0.4267,0.155,0.8247,false
+socioeconomic_group,lower_stress,423,0.2009,0.1986,0.7294,0.0651,0.7381,0.2668,0.4267,0.155,0.8247,false

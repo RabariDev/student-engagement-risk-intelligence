@@ -1,0 +1,102 @@
+{
+  "checked_at": "2026-11-26T16:09:12.801534+00:00",
+  "checks": [
+    {
+      "url": "http://127.0.0.1:8000/health",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8000/api/v1/health",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8000/docs",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8000/openapi.json",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8000/api/summary",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8000/api/model-performance",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8000/api/risk-distribution",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8000/api/at-risk-students?limit=3",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8000/api/shap-factors",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8000/api/fairness-audit",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8000/api/fairness-mitigation",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8000/api/oulad-summary",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8000/api/v1/evaluation",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8000/api/v1/predict",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8000/api/v1/predict",
+      "method": "POST",
+      "status": 422
+    },
+    {
+      "url": "http://127.0.0.1:5173/",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/health",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/predict",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/health",
+      "method": "GET",
+      "status": 200
+    }
+  ],
+  "prediction_probability": 0.5284021914195458,
+  "model_id": "71e2613cae6fe9aa667d74f73cba5e840aeb484b870275d9b35af564334995aa"
+}

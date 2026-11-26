@@ -1,0 +1,18 @@
+{
+  "checked_at": "2026-11-26T16:06:54.610Z",
+  "browser": "installed Microsoft Edge, headless",
+  "desktop": "1440x1100",
+  "mobile": "390x844",
+  "prediction_rendered": true,
+  "validation_error_rendered": true,
+  "page_errors": [],
+  "mobile_width": {
+    "viewport": 390,
+    "document": 390
+  },
+  "screenshots": [
+    "dashboard-desktop.png",
+    "admission-prediction.png",
+    "dashboard-mobile.png"
+  ]
+}
