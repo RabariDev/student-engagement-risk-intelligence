@@ -403,13 +403,13 @@
   },
   {
     "path": "MODEL_CARD.md",
-    "bytes": 3509,
-    "sha256": "9164f425e4519366bed0d53b1ab605a8a33327c0d40b6fcf7224400bce1fbfda"
+    "bytes": 3898,
+    "sha256": "180228abcf3abd074f37b7686676b1ba7ec77a4381e23140db9918899eacbbb8"
   },
   {
     "path": "PUBLICATION.md",
-    "bytes": 1186,
-    "sha256": "e4242e70d0131cd8f0e34f7537dff50b92b7625a6a6aa5c9b7d1edf619f3d059"
+    "bytes": 1840,
+    "sha256": "3ac667e59d41a18463a61c13c79e8fbb013901b341c87d4b676e7c8676352079"
   },
   {
     "path": "pytest.ini",
@@ -418,8 +418,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 7908,
-    "sha256": "65981707930b1c2a4e3fa4c1db1ce3371d854f00fe3a1731f74306bab3f8d4b8"
+    "bytes": 8041,
+    "sha256": "af4b0f00465c39fe10b51aec698e57a347dbe1cb22668340b14e6628f7e0ff12"
   },
   {
     "path": "reports/admission_evaluation.json",
@@ -665,8 +665,8 @@
   },
   {
     "path": "SETUP_AUDIT.md",
-    "bytes": 6570,
-    "sha256": "6c1e186bfed21563c804d6dc203087cac7066bfd508432f2268cee01ca6ce313"
+    "bytes": 6777,
+    "sha256": "4d91b3eb7bb30be5a985fbe7c7a185443ad6cde58fac8a8860251179fd5a2a31"
   },
   {
     "path": "SETUP_WINDOWS.md",

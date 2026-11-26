@@ -25,6 +25,12 @@ partition sizes and all measured metrics are in
 `reports/admission_evaluation.json`; selection is fixed before test scoring.
 No repeated seeds, temporal holdout or external institution validation was run.
 
+Verified serving selection on 26 November 2026: baseline logistic regression.
+Validation Brier 0.185540 (calibrated comparator 0.185828). Test ROC-AUC 0.749148,
+PR-AUC 0.596672, precision 0.662338, recall 0.359155, F1 0.465753 and Brier
+0.180025 on 885 records at threshold 0.5. The low recall is a material limit
+for outreach screening. Test confusion matrix: `[[549, 52], [182, 102]]`.
+
 Report metrics at threshold 0.5: precision, recall, F1, accuracy, ROC-AUC,
 average precision (labelled PR-AUC), confusion matrix rows=true and
 columns=predicted, labels `[0, 1]`. Calibration includes Brier score, log loss,

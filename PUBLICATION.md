@@ -2,26 +2,41 @@
 
 Target: `RabariDev/student-engagement-risk-intelligence`.
 
-Prepared locally on 26 November 2026. Publication has not yet been completed
-at this document revision. GitHub connector and Git Credential Manager both
-authenticated as RabariDev. Target repository lookup returned absent.
-The original upstream commit is preserved as the parent of the adaptation.
-Creation/push will use normal Git operations, without force or replacement
-of an existing repository.
+**Published and verified on 26 November 2026:**
+[RabariDev/student-engagement-risk-intelligence](https://github.com/RabariDev/student-engagement-risk-intelligence).
+Visibility: public; default branch: `main`.
 
-If automatic creation is unavailable, after signing into GitHub as RabariDev,
-create an **empty** public repository named `student-engagement-risk-intelligence`
-with no generated README/licence. From this project root:
+GitHub connector and Git Credential Manager both authenticated as RabariDev.
+The target was absent before creation. Created an empty repository and pushed
+normally; no force-push, remote replacement or existing repository overwrite.
+GitHub metadata confirms the owner/name and push/admin permissions.
+
+Initial adaptation commit: `c10ce56097b6b304909a3e8e222345db55b1f710`.
+`git ls-remote origin refs/heads/main` matched local HEAD immediately after
+publication. Original upstream parent:
+`f42e3b5d62cd570f2a693f1dbca53810d04a5d8c`.
+Subsequent documentation commits record this verification receipt.
+
+Configured remotes:
+
+- `origin`: this new RabariDev repository.
+- `upstream`: DEADSERPENT/The-Dropout-Signal (read-only reference during this task).
+
+For reviewed future changes, from the project root:
 
 ```powershell
 git status
 git remote -v
-# Run remote add only if origin is absent:
-git remote add origin https://github.com/RabariDev/student-engagement-risk-intelligence.git
-git push -u origin main
+git push origin main
 ```
 
 Do not replace a different existing origin and do not force-push. The helper
 `python scripts/publish.py` checks authentication/absence without mutation;
 `python scripts/publish.py --publish` creates and pushes only when the target
 is absent and the reviewed working tree is clean.
+
+The heuristic staged-file scan found no secret-pattern matches or excluded
+generated/private paths. `LICENSE` is unchanged from upstream. Generated models,
+student-level holdouts, MLflow data, venv, node_modules and `.env` were excluded.
+Public UCI data, its separate attribution/licence notice and aggregate measured
+evidence were included. No credentials were printed or written to project files.

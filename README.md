@@ -1,5 +1,8 @@
 # Student Engagement Risk Intelligence
 
+[Published repository](https://github.com/RabariDev/student-engagement-risk-intelligence) ·
+[Verification receipt](PUBLICATION.md)
+
 A locally executable ML engineering portfolio: real student outcome data,
 Delta Lake Bronze/Silver/Gold layers, MLflow tracking/registry, model evaluation,
 SHAP, subgroup audits, FastAPI and React.

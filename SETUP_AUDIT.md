@@ -86,3 +86,6 @@ parent `C:/Users/Dev` repository is untouched.
 `docs/upstream_reports/` preserve upstream statements. New measured results
 are stored in `reports/admission_evaluation.json`, `reports/data_provenance.json`
 and `VERIFICATION.md`. `reports/` local pipeline files are regenerated when run.
+`reports/source_inventory.json` records hashes of the inspected Windows working
+tree bytes; Git line-ending normalization can produce different blob bytes.
+Final publication is verified in `PUBLICATION.md`.
